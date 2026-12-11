@@ -14,6 +14,8 @@ import {
   notFoundHandler
 } from "./middlewares/error-handler.js";
 
+import bookingRoutes from "./modules/bookings/booking.routes.js";
+
 const app = express();
 
 // Security headers.
@@ -43,6 +45,7 @@ app.use("/health", healthRoutes);
 // Versioned API routes.
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/events", eventRoutes);
+app.use("/api/v1/bookings", bookingRoutes);
 
 // Unknown routes.
 app.use(notFoundHandler);
