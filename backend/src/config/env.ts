@@ -30,7 +30,21 @@ const envSchema = z.object({
   CLIENT_ORIGIN: z
     .string()
     .url()
-    .default("http://localhost:5173")
+    .default("http://localhost:5173"),
+
+  JWT_SECRET: z
+    .string()
+    .min(32, "JWT_SECRET must contain at least 32 characters"),
+
+  JWT_ISSUER: z
+    .string()
+    .min(1)
+    .default("event-ticket-booking-api"),
+
+  JWT_AUDIENCE: z
+    .string()
+    .min(1)
+    .default("event-ticket-booking-client")
 });
 
 export const env = envSchema.parse(process.env);
