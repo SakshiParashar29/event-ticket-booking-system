@@ -4,6 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 
 import { env } from "./config/env.js";
+import eventRoutes from "./modules/events/event.routes.js";
 
 import healthRoutes from "./modules/health/health.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
@@ -41,6 +42,7 @@ app.use("/health", healthRoutes);
 
 // Versioned API routes.
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/events", eventRoutes);
 
 // Unknown routes.
 app.use(notFoundHandler);
