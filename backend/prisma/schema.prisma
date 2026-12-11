@@ -1,0 +1,78 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(255)
+  passwordHash String
+  role         UserRole @default(CUSTOMER)
+
+  bookings     Booking[]
+
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model Event {
+  id               String   @id @default(uuid()) @db.Uuid
+  eventCode        String   @unique @db.VarChar(50)
+  name             String   @db.VarChar(150)
+  venue            String   @db.VarChar(200)
+  category         String   @db.VarChar(80)
+
+  startsAt         DateTime @db.Timestamptz(3)
+
+  // Store money as integer paise to avoid floating-point errors.
+  ticketPricePaise Int
+
+  totalSeats       Int
+  availableSeats   Int
+
+  bookings         Booking[]
+
+  createdAt        DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([startsAt])
+  @@index([category])
+  @@index([venue])
+  @@index([ticketPricePaise])
+}
+
+model Booking {
+  id             String        @id @default(uuid()) @db.Uuid
+
+  userId         String        @db.Uuid
+  eventId        String        @db.Uuid
+
+  ticketCount    Int
+  totalPricePaise Int
+
+  bookedAt       DateTime      @default(now()) @db.Timestamptz(3)
+  status         BookingStatus @default(CONFIRMED)
+
+  user           User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  event          Event         @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([userId, bookedAt])
+  @@index([eventId])
+  @@index([status])
+}

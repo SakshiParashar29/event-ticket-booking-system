@@ -1,6 +1,6 @@
 
 import { describe, it, expect } from "vitest";
-import { isValidTicketCount } from "./booking-rules";
+import { isValidTicketCount } from "./booking-rules.js";
 
 describe("isValidTicketCount", () => {
 
